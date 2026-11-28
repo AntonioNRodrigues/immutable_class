@@ -1,12 +1,12 @@
 # Immutable Class Example in Java
 
 ## Requirements
-- JDK 25 (the Gradle build uses a Java 25 toolchain)
-- Gradle 9.1.0 or newer (provided by the included wrapper)
+- JDK 25 (the Maven build compiles with Java 25)
+- Maven 3.9 or newer
 
 ## Build and Test
 ```bash
-./gradlew test
+mvn clean test
 ```
 
 ## Overview

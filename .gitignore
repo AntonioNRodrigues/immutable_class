@@ -1,6 +1,5 @@
-# Gradle
-.gradle/
-build/
+# Maven
+target/
 
 # Compiled class file
 *.class
@@ -16,7 +15,6 @@ build/
 
 # Package Files #
 *.jar
-!gradle/wrapper/gradle-wrapper.jar
 *.war
 *.nar
 *.ear
