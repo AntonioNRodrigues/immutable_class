@@ -1,5 +1,14 @@
 # Immutable Class Example in Java
 
+## Requirements
+- JDK 25 (the Gradle build uses a Java 25 toolchain)
+- Gradle 9.1.0 or newer (provided by the included wrapper)
+
+## Build and Test
+```bash
+./gradlew test
+```
+
 ## Overview
 This document explains the concept of creating an immutable class in Java. An immutable class is a class whose instances cannot be modified after they are created. This concept is useful in many scenarios, such as ensuring thread safety and preserving the integrity of objects.
 

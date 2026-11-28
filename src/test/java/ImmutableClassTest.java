@@ -26,6 +26,31 @@ class ImmutableClassTest {
     }
 
     @Test
+    void mutatingOriginalAddressShouldNotChangeImmutableClass() {
+        Address address = new Address("123 Main St", "Springfield");
+        ImmutableClass immutableClass = new ImmutableClass("John Doe", 30, address);
+
+        address.setStreet("456 Elm St");
+        address.setCity("Shelbyville");
+
+        assertEquals("123 Main St", immutableClass.getAddress().getStreet());
+        assertEquals("Springfield", immutableClass.getAddress().getCity());
+    }
+
+    @Test
+    void mutatingReturnedAddressShouldNotChangeImmutableClass() {
+        Address address = new Address("123 Main St", "Springfield");
+        ImmutableClass immutableClass = new ImmutableClass("John Doe", 30, address);
+
+        Address returnedAddress = immutableClass.getAddress();
+        returnedAddress.setStreet("456 Elm St");
+        returnedAddress.setCity("Shelbyville");
+
+        assertEquals("123 Main St", immutableClass.getAddress().getStreet());
+        assertEquals("Springfield", immutableClass.getAddress().getCity());
+    }
+
+    @Test
     void equalsShouldReturnTrueForEqualObjects() {
         Address address1 = new Address("123 Main St", "Springfield");
         Address address2 = new Address("123 Main St", "Springfield");
