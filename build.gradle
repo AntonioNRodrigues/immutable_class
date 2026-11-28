@@ -2,13 +2,19 @@ plugins {
     id 'java'
 }
 
-group ''
-version '1.0-SNAPSHOT'
-
-sourceCompatibility = '23'
+group = ''
+version = '1.0-SNAPSHOT'
 
 repositories {
     mavenCentral()
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
 }
 
 
@@ -19,6 +25,7 @@ tasks.withType(JavaCompile) {
 
 dependencies {
     testImplementation 'org.junit.jupiter:junit-jupiter:5.8.2'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.8.2'
 }
 
 test {
